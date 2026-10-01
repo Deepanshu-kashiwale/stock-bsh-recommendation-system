@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg[binary]
+pydantic-settings
+python-dotenv
+pandas
+numpy
+yfinance
+pandas-ta
+scikit-learn
+xgboost
+lightgbm
+joblib

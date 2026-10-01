@@ -1,0 +1,135 @@
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f5f7fb;
+  color: #172033;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #101828 0%, #1d4ed8 100%);
+  padding: 20px;
+}
+
+.login-card {
+  width: min(430px, 100%);
+  background: #fff;
+  border-radius: 20px;
+  padding: 38px;
+}
+
+.brand-icon {
+  width: 64px;
+  height: 64px;
+  margin: auto;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: #e8efff;
+  color: #2563eb;
+  font-size: 30px;
+}
+
+.dashboard-bg {
+  min-height: calc(100vh - 56px);
+  background: #f5f7fb;
+}
+
+.dashboard-card {
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.07);
+}
+
+.selected-stock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px;
+  background: #f1f5ff;
+  border-radius: 12px;
+}
+
+.prediction-result {
+  border: 1px solid #e4e8f0;
+  border-radius: 14px;
+  padding: 20px;
+  background: #fff;
+}
+
+.recommendation-badge {
+  font-size: 20px;
+  padding: 10px 20px;
+}
+
+.confidence {
+  font-size: 14px;
+  color: #667085;
+}
+
+.result-json {
+  max-height: 380px;
+  overflow: auto;
+  background: #101828;
+  color: #d1e9ff;
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 12px;
+  margin: 0;
+}
+
+.pipeline-flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pipeline-flow div {
+  background: #eef2ff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-weight: 600;
+  flex: 1;
+  text-align: center;
+}
+
+.pipeline-flow i {
+  color: #64748b;
+}
+
+.status-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 5px #dcfce7;
+}
+
+@media (max-width: 768px) {
+  .login-card {
+    padding: 26px;
+  }
+
+  .pipeline-flow {
+    flex-direction: column;
+  }
+
+  .pipeline-flow div,
+  .pipeline-flow i {
+    width: 100%;
+  }
+}
