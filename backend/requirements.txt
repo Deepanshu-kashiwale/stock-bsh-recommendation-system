@@ -12,3 +12,4 @@ scikit-learn
 xgboost
 lightgbm
 joblib
+python-jose[cryptography]

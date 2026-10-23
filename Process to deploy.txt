@@ -1,0 +1,32 @@
+Phase 1: Create database from ./Database/S_BSH_sys
+
+Phase 2: Open CMD/PowerShell inside the backend folder:
+-> cd backend
+
+Create the environment:
+-> python -m venv venv
+
+Activate it on Windows:
+-> venv\Scripts\activate
+
+install required packages from ./backend/requirement.txt
+->pip install -r requirements.txt
+
+create .env in backend and enter PostgreSQL connection details in it
+->DATABASE_URL=postgresql+psycopg://postgres:YOUR_PASSWORD@localhost:5432/stock_recommendation_db
+
+Create a .gitignore later containing:
+->venv/
+->.env
+->__pycache__/
+
+
+
+Phase 3: start the server (cd backend(venv))
+->uvicorn app.main:app --reload --port 8080
+
+-> localhost:8080/docs (fastAPI)
+
+
+Phase 4: got  frontend and start using
+->npm run dev
