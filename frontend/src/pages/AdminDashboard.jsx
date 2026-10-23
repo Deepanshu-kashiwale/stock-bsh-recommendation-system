@@ -143,7 +143,7 @@ export default function AdminDashboard() {
                   ) : (
                     <>
                       <i className="bi bi-play-circle me-2"></i>
-                      Run Import → Indicators → Training
+                      Run Import → Generate Indicators → Train Model 
                     </>
                   )}
                 </button>
@@ -154,7 +154,7 @@ export default function AdminDashboard() {
                   disabled={running}
                 >
                   <i className="bi bi-cpu me-2"></i>
-                  Train All Stocks Only
+                  Train Model
                 </button>
               </div>
             </div>
