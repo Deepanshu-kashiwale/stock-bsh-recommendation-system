@@ -500,6 +500,10 @@ def train_all_models(
                     "features": FEATURE_COLUMNS,
                     "threshold": threshold,
                     "future_days": future_days,
+                    "accuracy": accuracy,
+                    "f1": f1,
+                    "precision": precision,
+                    "recall": recall,
                 },
                 model_path
             )

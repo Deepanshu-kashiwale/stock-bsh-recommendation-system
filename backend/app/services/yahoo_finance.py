@@ -256,6 +256,15 @@ import yfinance as yf
 import pandas as pd
 from datetime import date, timedelta
 
+EMPTY_COLUMNS = [
+    "trading_date",
+    "open_price",
+    "high_price",
+    "low_price",
+    "close_price",
+    "adjusted_close",
+    "volume",
+]
 
 def fetch_stock_data(
     symbol: str,
@@ -273,6 +282,21 @@ def fetch_stock_data(
         end_date = (
             date.today() + timedelta(days=1)
         ).isoformat()
+
+     # ------------------------------------------------
+    # Guard: Skip request if already up to date
+    # ------------------------------------------------
+
+    start_dt = date.fromisoformat(str(start_date)[:10])
+    end_dt = date.fromisoformat(str(end_date)[:10])
+
+    if start_dt > date.today() or start_dt >= end_dt:
+        print(
+            f"Yahoo Finance: {symbol} already up to date "
+            f"(start={start_date}, end={end_date})."
+        )
+        return pd.DataFrame(columns=EMPTY_COLUMNS)
+
 
     print("\n--------------------------------------")
     print(f"Yahoo Finance: {symbol}")
@@ -316,15 +340,7 @@ def fetch_stock_data(
         )
 
         return pd.DataFrame(
-            columns=[
-                "trading_date",
-                "open_price",
-                "high_price",
-                "low_price",
-                "close_price",
-                "adjusted_close",
-                "volume"
-            ]
+            columns=EMPTY_COLUMNS
         )
 
     # ------------------------------------------------

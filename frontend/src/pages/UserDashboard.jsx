@@ -486,6 +486,15 @@ export default function UserDashboard() {
                           : "N/A"}
 
                       </div>
+                      <div className="accuracy">
+                        Accuracy:{" "}
+                        {prediction.accuracy != null
+                          ? `${(
+                              prediction.accuracy * 100
+                            ).toFixed(2)}%`
+                          : "N/A"}
+
+                      </div>
 
                     </div>
 
@@ -542,8 +551,7 @@ export default function UserDashboard() {
                         </div>
 
                       </div>
-
-
+                      
                       <div className="col-6">
 
                         <small className="text-muted">
@@ -556,7 +564,69 @@ export default function UserDashboard() {
                         </div>
 
                       </div>
+                      
+                    </div>
 
+                    <hr />
+
+                    <div className="row text-center">
+
+                      <div className="col-6">
+
+                        <small className="text-muted">
+                          Recall
+                        </small>
+
+                        <div className="fw-semibold">
+                          {prediction.recall != null
+                            ? `${(
+                                prediction.recall * 100
+                              ).toFixed(1)}%`
+                            : "N/A"}
+                        </div>
+                      </div>
+
+                      
+                      <div className="col-6">
+                        <small className="text-muted">Threshold</small>
+                        <div className="fw-semibold">
+                          {prediction.threshold != null
+                            ? `${(prediction.threshold * 100).toFixed(1)}%`
+                            : "N/A"}
+                        </div>
+
+                      </div>
+                      
+                    </div>
+                    <hr />
+                    <div className="row text-center ">
+                      <div className="col-6">
+
+                        <small className="text-muted">
+                          F1 Score
+                        </small>  
+
+                        <div className="fw-semibold">
+                          {prediction.f1 != null
+                            ? `${(
+                                prediction.f1 * 100
+                              ).toFixed(1)}%`
+                            : "N/A"}
+                        </div>
+                      </div>
+                      <div className="col-6">
+
+                        <small className="text-muted">
+                          Precision
+                        </small>
+                        <div className="fw-semibold">
+                          {prediction.precision != null
+                            ? `${(
+                                prediction.precision * 100
+                              ).toFixed(1)}%`
+                            : "N/A"}
+                        </div>
+                      </div>
                     </div>
 
                   </div>
